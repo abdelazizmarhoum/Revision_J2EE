@@ -1,0 +1,57 @@
+================================================================================
+                COMPRENDRE L'ARCHITECTURE MVC DE VOTRE PROJET
+================================================================================
+
+Le modèle MVC (Modèle-Vue-Contrôleur) sépare votre code en 4 dossiers logiques. 
+Voici comment ils communiquent :
+
+--------------------------------------------------------------------------------
+1. DOSSIER 'CONNEXION'
+--------------------------------------------------------------------------------
+* RÔLE     : Établissement de la route vers les données.
+* RELATION : Utilisé uniquement par le dossier 'controleur'.
+
+--------------------------------------------------------------------------------
+2. DOSSIER 'MODELE' (LE FOND)
+--------------------------------------------------------------------------------
+* RÔLE     : Représente vos données sous forme d'objets Java.
+* RELATION : C'est le "langage commun". Le Contrôleur crée des objets du Modèle, 
+             et la Vue les affiche.
+
+--------------------------------------------------------------------------------
+3. DOSSIER 'CONTROLEUR' (LE CERVEAU)
+--------------------------------------------------------------------------------
+* RÔLE     : Décide de ce qui doit se passer.
+* PROCESSUS :
+   1. Récupère les paramètres du client (ex: un ID).
+   2. Appelle 'connexion' pour parler à la base de données.
+   3. Transforme les lignes SQL en objets du 'modele' (via une ArrayList).
+   4. Stocke le résultat dans 'request.setAttribute'.
+   5. Envoie le tout à la 'vue' via un RequestDispatcher.
+
+--------------------------------------------------------------------------------
+4. DOSSIER 'VUE' (LA FORME)
+--------------------------------------------------------------------------------
+* RÔLE     : Génère uniquement l'affichage (HTML/Graphes/Logos).
+* RELATION : Reçoit les données préparées par le Contrôleur. Elle ne doit 
+             JAMAIS parler directement à la base de données (connexion).
+
+--------------------------------------------------------------------------------
+RÉSUMÉ DU FLUX DE DONNÉES
+--------------------------------------------------------------------------------
+
+   Navigateur (Requête) 
+        |
+        +---> [ CONTRÔLEUR ]
+                  |
+                  |---> Demande à [ CONNEXION ]
+                  |---> Crée des Objets [ MODÈLE ]
+                  |---> Met en [ ArrayList ]
+                  |
+        +---> [ VUE ] (Génère le HTML)
+        |
+   Navigateur (Réponse)
+
+================================================================================
+                                FIN DU COURS
+================================================================================

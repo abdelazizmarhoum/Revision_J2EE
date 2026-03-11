@@ -1,0 +1,58 @@
+================================================================================
+                GESTION DE LA CONNEXION ORACLE JDBC (COURS COMPLET)
+================================================================================
+
+La connexion est la fondation de votre application. Sans elle, aucune donnée 
+ne s'affiche.
+
+--------------------------------------------------------------------------------
+1. LE PILOTE (DRIVER)
+--------------------------------------------------------------------------------
+Le pilote est le "traducteur" qui permet à Java de parler à Oracle.
+
+   Class.forName("oracle.jdbc.driver.OracleDriver");
+
+Note : Si cette ligne échoue, vérifiez que le fichier 'ojdbc.jar' est bien 
+présent dans votre projet.
+
+--------------------------------------------------------------------------------
+2. L'URL DE CONNEXION (SYNTAXE PRÉCISE)
+--------------------------------------------------------------------------------
+URL : "jdbc:oracle:thin:@localhost:1521:xe"
+
+* jdbc:oracle:thin: -> Le protocole.
+* @localhost        -> Le serveur est sur votre machine.
+* 1521              -> Le port par défaut d'Oracle.
+* xe                -> Le SID (nom de l'instance de base de données).
+
+--------------------------------------------------------------------------------
+3. LA CLASSE SINGLETON 'CONNEXION'
+--------------------------------------------------------------------------------
+Dans votre projet ExamJEE - MVC, la connexion est centralisée :
+
+* VARIABLE STATIC : public static Connection con; 
+                    Permet de partager la connexion sans recréer l'objet.
+* MÉTHODE D'ACCÈS : getConnection() 
+                    Retourne l'objet de connexion prêt à l'emploi.
+
+--------------------------------------------------------------------------------
+4. GESTION DES EXCEPTIONS (TRY-CATCH)
+--------------------------------------------------------------------------------
+Le code JDBC DOIT être entouré d'un bloc try { ... } catch (SQLException e).
+
+ERREURS COURANTES :
+* ClassNotFoundException : Pilote JDBC manquant.
+* SQLException           : Identifiants incorrects ou serveur Oracle arrêté.
+
+--------------------------------------------------------------------------------
+5. EXÉCUTION SQL
+--------------------------------------------------------------------------------
+1. STATEMENT         : con.createStatement() -> Pour du SQL fixe.
+2. PREPAREDSTATEMENT : con.prepareStatement("INSERT INTO ...")
+                       Recommandé pour éviter les injections SQL.
+3. RESULTSET         : Un curseur qui pointe sur les lignes retournées par 
+                       executeQuery().
+
+================================================================================
+                                FIN DU COURS
+================================================================================

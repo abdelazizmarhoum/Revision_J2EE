@@ -1,0 +1,65 @@
+================================================================================
+                MAÎTRISER LES SERVLETS EN JAVA EE (COURS COMPLET)
+================================================================================
+
+Une Servlet est une classe Java qui permet de créer des pages web dynamiques. 
+Dans votre projet, elles servent de "Contrôleurs" (logique) et de "Vues" 
+(affichage).
+
+--------------------------------------------------------------------------------
+1. STRUCTURE TECHNIQUE
+--------------------------------------------------------------------------------
+* HÉRITAGE : Chaque servlet doit étendre la classe 'HttpServlet'.
+* ANNOTATION : @WebServlet(name = "MonServlet", urlPatterns = {"/mon-url"})
+               C'est l'adresse que vous tapez dans le navigateur.
+* IMPORT JAVA : Nécessite 'javax.servlet.*' et 'javax.servlet.http.*'.
+
+--------------------------------------------------------------------------------
+2. LE CYCLE DE VIE (IMPORTANT POUR L'EXAMEN)
+--------------------------------------------------------------------------------
+1. CHARGEMENT  : Le serveur (Tomcat, etc.) crée une instance de la servlet.
+2. init()      : Initialisation des ressources (ex: connexion BDD).
+3. service()   : Appelé à chaque requête. Il redirige vers doGet ou doPost.
+4. destroy()   : Nettoyage avant l'arrêt du serveur.
+
+--------------------------------------------------------------------------------
+3. COMMUNICATION ENTRE SERVLETS (REQUESTDISPATCHER)
+--------------------------------------------------------------------------------
+C'est le concept le plus important pour séparer le Contrôleur de la Vue.
+
+PRINCIPE : Le contrôleur fait le travail (SQL) et envoie le résultat à une 
+          autre servlet (la vue) pour l'affichage.
+
+CODE TYPE : 
+   // 1. Stocker les données dans l'objet 'request'
+   request.setAttribute("ma_liste", maliste);
+
+   // 2. Préparer l'envoi vers un autre servlet (/affichage)
+   RequestDispatcher dis = request.getRequestDispatcher("/affichage");
+
+   // 3. Envoyer effectivement
+   dis.forward(request, response);
+
+--------------------------------------------------------------------------------
+4. DOGET VS DOPOST
+--------------------------------------------------------------------------------
+* DOGET : Utilisé pour demander des données (ex: lister les clients). 
+          Les paramètres passent par l'URL (?id=5).
+* DOPOST : Utilisé pour envoyer des données sensibles ou volumineuses 
+           (ex: formulaire d'ajout). Les données sont cachées dans le corps.
+
+--------------------------------------------------------------------------------
+5. PRINTWRITER (LA VUE)
+--------------------------------------------------------------------------------
+Pour afficher du HTML depuis une servlet :
+
+   PrintWriter out = response.getWriter();
+   out.println("<h1>Bienvenue</h1>");
+
+Note : Dans un vrai MVC, on essaie de limiter l'usage de PrintWriter en 
+utilisant les JSPs, mais dans votre projet actuel, les Vues sont des 
+Servlets avec PrintWriter.
+
+================================================================================
+                                FIN DU COURS
+================================================================================

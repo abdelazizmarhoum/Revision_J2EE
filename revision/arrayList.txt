@@ -1,0 +1,64 @@
+================================================================================
+                ARRAYLIST ET GESTION DES DONNÉES (COURS COMPLET)
+================================================================================
+
+L'ArrayList est au cœur de votre projet pour manipuler les données provenant 
+de la base de données Oracle.
+
+--------------------------------------------------------------------------------
+1. POURQUOI UTILISER ARRAYLIST DANS EXAM JEE ?
+--------------------------------------------------------------------------------
+Parce que vous ne savez pas à l'avance combien de clients sont enregistrés en 
+base. Une ArrayList s'agrandit automatiquement, contrairement à un tableau 
+classique [].
+
+--------------------------------------------------------------------------------
+2. DÉCLARATION ET GÉNÉRICITÉ
+--------------------------------------------------------------------------------
+Utilisez toujours les "Generics" pour plus de sécurité :
+
+   ArrayList<client> maliste = new ArrayList<client>();
+
+Ici, <client> précise que la liste ne contiendra QUE des objets de type 'client'.
+
+--------------------------------------------------------------------------------
+3. LE PROCESSUS DE TRANSFERT (ARCHITECTURE)
+--------------------------------------------------------------------------------
+Dans votre projet, le flux est le suivant :
+
+1. CONNECTION : Requête SQL "SELECT".
+2. TRANSFERT  : On boucle sur le ResultSet et on ajoute chaque ligne dans 
+                l'ArrayList :
+
+      while(rs.next()) {
+          client c = new client(rs.getInt(1), rs.getString(2), rs.getFloat(3));
+          maliste.add(c);
+      }
+
+3. EXPÉDITION : request.setAttribute("tab", maliste);
+
+--------------------------------------------------------------------------------
+4. LE "CASTING" (POINT CRITIQUE)
+--------------------------------------------------------------------------------
+Quand la servlet de Vue reçoit la liste, elle arrive sous forme d'Objet 
+générique. Il faut la "Caster" (convertir) pour retrouver l'ArrayList :
+
+   ArrayList<client> tab = (ArrayList<client>) request.getAttribute("tab");
+
+--------------------------------------------------------------------------------
+5. MANIPULATION AVANCÉE
+--------------------------------------------------------------------------------
+* TAILLE   : tab.size() (utile pour savoir s'il y a des résultats).
+* PARCOURS : Utilisation d'un 'Iterator' (très courant en JEE) :
+
+      Iterator<client> it = tab.iterator();
+      while(it.hasNext()) {
+          client c = it.next();
+          // Affichage : c.getN(), c.getS(), etc.
+      }
+
+* ACCÈS DIRECT : tab.get(0) pour le premier élément.
+
+================================================================================
+                                FIN DU COURS
+================================================================================
